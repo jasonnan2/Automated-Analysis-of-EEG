@@ -87,6 +87,7 @@ classdef SourceObject < DataAnalysis
 
             netwrk=obj.info.netwrk;
             combinations = nchoosek(groups2plot,2);
+            disp('-----------Calculating Network differences and saving in obj.netResults------------')
 
 
             % normality test
