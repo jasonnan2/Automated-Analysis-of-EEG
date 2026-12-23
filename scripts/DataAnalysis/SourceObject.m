@@ -3,7 +3,7 @@ classdef SourceObject < DataAnalysis
         DATA
         sourceResults
         netConnectivity
-        netResults
+        netConnectivityResults
         netData
     end
     methods
@@ -87,8 +87,7 @@ classdef SourceObject < DataAnalysis
 
             netwrk=obj.info.netwrk;
             combinations = nchoosek(groups2plot,2);
-            disp('-----------Calculating Network differences and saving in obj.netResults------------')
-
+            
 
             % normality test
             if strcmp(isnormal,'auto')
@@ -587,7 +586,7 @@ classdef SourceObject < DataAnalysis
             FDRflag = cfg.FDRflag;
             isnormal=cfg.isnormal;
             netwrk=obj.info.netwrk;
-            
+            disp('-----------Calculating Network differences and saving in obj.netConnectivityResults------------')
             if strcmp(isnormal,'auto')
                 % Get all Data
                 all_data=[];
@@ -658,7 +657,7 @@ classdef SourceObject < DataAnalysis
                                 allTbls{sigConnections}.condition = repmat({condition}, height(allTbls{sigConnections}), 1);
                             end
                             
-                            obj.netResults.(property).(timeName).(freq) = vertcat(allTbls{:});
+                            obj.netConnectivityResults.(property).(timeName).(freq) = vertcat(allTbls{:});
 
                             % plot within group 1
                             subplot(length(freq2plot),3,count)
